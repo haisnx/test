@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>走进未来实验室 · 高端科学研学</title>
+  <style>
+    :root {
+      --ink: #0a0a1a;
+      --ink-2: #15152d;
+      --paper: #f7f3ea;
+      --white: #ffffff;
+      --muted: #a6a1a0;
+      --gold: #c9a84c;
+      --gold-2: #f5e6a3;
+      --blue: #3b82f6;
+      --line: rgba(201, 168, 76, .24);
+      --shadow: 0 30px 80px rgba(0, 0, 0, .22);
+      --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: #1a1a2e;
+      background: var(--ink);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      width: 0%;
+      height: 3px;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      box-shadow: 0 0 18px rgba(201, 168, 76, .5);
+    }
+
+    .floating-contact {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 20;
+      padding: 10px 16px;
+      border: 1px solid rgba(245, 230, 163, .35);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, .92);
+      background: rgba(10, 10, 26, .48);
+      backdrop-filter: blur(16px);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+      color: var(--white);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      background:
+        linear-gradient(180deg, rgba(10, 10, 26, .78), rgba(10, 10, 26, .38) 42%, rgba(10, 10, 26, .88)),
+        url("https://yx.yaie.top/0260603114637_8485_368.jpg") center / cover fixed;
+      filter: brightness(.88) saturate(1.08);
+      transform: scale(1.06);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(201, 168, 76, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 168, 76, .045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+    }
+
+    .orb {
+      position: absolute;
+      z-index: -2;
+      width: 360px;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      filter: blur(80px);
+      opacity: .65;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      left: -120px;
+      top: 10%;
+      background: rgba(201, 168, 76, .18);
+    }
+
+    .orb.two {
+      right: -130px;
+      bottom: 5%;
+      background: rgba(59, 130, 246, .14);
+      animation-delay: -3s;
+    }
+
+    .orb.three {
+      left: 44%;
+      bottom: 18%;
+      width: 220px;
+      background: rgba(245, 230, 163, .10);
+      animation-delay: -5s;
+    }
+
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(245, 230, 163, .72);
+      box-shadow: 0 0 14px rgba(245, 230, 163, .7);
+      animation: rise var(--d) linear infinite;
+      animation-delay: var(--delay);
+      left: var(--x);
+      bottom: -20px;
+      opacity: var(--o);
+    }
+
+    .hero-inner {
+      width: min(1000px, calc(100% - 36px));
+      padding: 80px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 28px;
+      padding: 9px 30px;
+      border: 1px solid rgba(201, 168, 76, .34);
+      border-radius: 999px;
+      color: var(--gold-2);
+      background: rgba(201, 168, 76, .07);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      letter-spacing: 5px;
+      animation: fadeDown .8s both;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(54px, 11vw, 136px);
+      line-height: 1.05;
+      letter-spacing: clamp(4px, 1.2vw, 14px);
+      font-weight: 900;
+      text-shadow: 0 0 40px rgba(201, 168, 76, .16), 0 0 90px rgba(201, 168, 76, .1);
+      animation: titleIn 1.15s .14s both;
+    }
+
+    .gold-text {
+      display: inline-block;
+      background: linear-gradient(135deg, #e8c84a, #fff1b8 30%, #b9963a 60%, #fff1b8 80%, #e8c84a);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4.5s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+      min-height: 38px;
+      margin: 20px 0 0;
+      color: rgba(255, 255, 255, .9);
+      font-size: clamp(16px, 2.4vw, 28px);
+      font-weight: 300;
+      letter-spacing: clamp(4px, 1.4vw, 15px);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 5px;
+      vertical-align: -2px;
+      background: var(--gold);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    .hero-line {
+      width: 72px;
+      height: 2px;
+      margin: 28px auto;
+      background: var(--gold);
+      animation: lineExpand .8s .62s both;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, .68);
+      font-size: 15px;
+      line-height: 2;
+      letter-spacing: 3px;
+      animation: fadeUp .8s .78s both;
+    }
+
+    .scroll-tip {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, .34);
+      font-size: 10px;
+      letter-spacing: 3px;
+      animation: fadeUp .8s 1s both;
+    }
+
+    .mouse {
+      width: 24px;
+      height: 38px;
+      margin: 10px auto 0;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .mouse::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 3px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      transform: translateX(-50%);
+      animation: wheel 1.5s ease-in-out infinite;
+    }
+
+    .section {
+      position: relative;
+      padding: 86px 0;
+      overflow: hidden;
+    }
+
+    .section.light {
+      background: var(--white);
+    }
+
+    .section.paper {
+      background: var(--paper);
+    }
+
+    .section.dark {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 46px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 11px;
+      letter-spacing: 5px;
+      font-weight: 600;
+      color: var(--gold);
+      background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--gold));
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: tagMove 3.4s ease-in-out infinite;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(30px, 5vw, 56px);
+      line-height: 1.16;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .light .section-title,
+    .paper .section-title {
+      background: linear-gradient(135deg, #111126, #3c3c62);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-desc {
+      margin: 18px auto 0;
+      max-width: 720px;
+      color: #686878;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .dark .section-desc {
+      color: rgba(255, 255, 255, .62);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 58px;
+      align-items: center;
+    }
+
+    .lead-card {
+      padding: 34px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ffffff, #f3efe6);
+      box-shadow: 0 22px 70px rgba(10, 10, 26, .1);
+      border: 1px solid rgba(201, 168, 76, .16);
+    }
+
+    .lead-card p {
+      margin: 0 0 22px;
+      color: #4b4b5c;
+      font-size: 17px;
+      line-height: 2;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding: 14px 0 14px 28px;
+      border-top: 1px solid rgba(10, 10, 26, .08);
+      color: #444456;
+      line-height: 1.7;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 24px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 7px rgba(201, 168, 76, .12);
+    }
+
+    .photo-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mosaic-item {
+      position: relative;
+      min-height: 210px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transform: translateY(var(--shift));
+    }
+
+    .mosaic-item:nth-child(2),
+    .mosaic-item:nth-child(5) {
+      min-height: 260px;
+    }
+
+    .mosaic-item::after,
+    .venue-card::after,
+    .memory::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 44%, rgba(10, 10, 26, .82));
+      pointer-events: none;
+    }
+
+    .mosaic-item span {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1;
+      color: white;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .stats {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e7e0d3;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .1);
+    }
+
+    .stat {
+      padding: 34px 20px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .stat + .stat {
+      border-left: 1px solid #e7e0d3;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1;
+      color: transparent;
+      background: linear-gradient(135deg, var(--gold), #8b7530);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 9px;
+      color: #8e8e9c;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .venues {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .venue-card {
+      position: relative;
+      min-height: 430px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .16);
+      isolation: isolate;
+      animation: cardFloat 6s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .venue-card:nth-child(2) {
+      animation-delay: -1.5s;
+    }
+
+    .venue-card:nth-child(3) {
+      animation-delay: -3s;
+    }
+
+    .venue-card:nth-child(4) {
+      animation-delay: -4.5s;
+    }
+
+    .venue-card img {
+      transition: transform .8s ease;
+    }
+
+    .venue-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .venue-content {
+      position: absolute;
+      z-index: 2;
+      inset: auto 0 0;
+      padding: 30px;
+      color: white;
+      text-align: center;
+    }
+
+    .day {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      border: 1px solid rgba(245, 230, 163, .35);
+      border-radius: 999px;
+      color: var(--gold-2);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .venue-content h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 23px;
+      line-height: 1.35;
+    }
+
+    .venue-content p {
+      margin: 12px 0 0;
+      color: rgba(255, 255, 255, .72);
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      position: relative;
+      padding: 32px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .045);
+      border: 1px solid rgba(201, 168, 76, .18);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      border-radius: inherit;
+      background: conic-gradient(from 180deg, transparent, rgba(201, 168, 76, .28), transparent 35%, transparent 78%, rgba(59, 130, 246, .18));
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 50%;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      font-weight: 900;
+    }
+
+    .project-card h3 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: white;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, .64);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(var(--gold), rgba(201, 168, 76, .1));
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .timeline-item:nth-child(even) .timeline-card {
+      grid-column: 2;
+    }
+
+    .timeline-item:nth-child(even) .timeline-media {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 4px solid var(--paper);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 10px rgba(201, 168, 76, .12);
+    }
+
+    .timeline-card {
+      padding: 28px;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .08);
+    }
+
+    .timeline-card b {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .timeline-card h3 {
+      margin: 9px 0 10px;
+      font-family: var(--serif);
+      font-size: 25px;
+    }
+
+    .timeline-card p {
+      margin: 0;
+      color: #666676;
+      line-height: 1.85;
+    }
+
+    .timeline-media {
+      height: 240px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-band {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(10, 10, 26, .86), rgba(10, 10, 26, .45), rgba(10, 10, 26, .86)),
+        url("https://yx.yaie.top/101.jpg") center / cover fixed;
+    }
+
+    .quote-band h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 6vw, 70px);
+      line-height: 1.25;
+      letter-spacing: 2px;
+    }
+
+    .quote-band p {
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, .68);
+      letter-spacing: 3px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .benefit {
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .benefit-img {
+      height: 190px;
+      overflow: hidden;
+    }
+
+    .benefit-body {
+      padding: 24px;
+    }
+
+    .benefit small {
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+
+    .benefit h3 {
+      margin: 10px 0 12px;
+      font-family: var(--serif);
+      color: white;
+      font-size: 21px;
+      line-height: 1.42;
+    }
+
+    .benefit p {
+      margin: 0;
+      color: rgba(255, 255, 255, .6);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .memory {
+      position: relative;
+      min-height: 170px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .memory:nth-child(4n + 1) {
+      grid-column: span 2;
+      min-height: 230px;
+    }
+
+    .memory:nth-child(5n + 2) {
+      grid-row: span 2;
+    }
+
+    .memory img {
+      transition: transform .7s ease, filter .7s ease;
+    }
+
+    .memory:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.18);
+    }
+
+    .register-card {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 42px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #fff, #f6efe0);
+      border: 1px solid rgba(201, 168, 76, .18);
+      box-shadow: 0 24px 80px rgba(10, 10, 26, .12);
+    }
+
+    .register-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .notice {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(10, 10, 26, .07);
+    }
+
+    .notice h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .notice p,
+    .notice li {
+      color: #5f5f70;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .notice ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .cta {
+      margin-top: 30px;
+      padding: 24px;
+      border-radius: 20px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(135deg, #111126, #24244a);
+    }
+
+    .cta strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      place-items: center;
+      padding: 26px;
+      background: rgba(5, 5, 14, .88);
+      backdrop-filter: blur(12px);
+    }
+
+    .lightbox.open {
+      display: grid;
+    }
+
+    .lightbox img {
+      width: min(1100px, 96vw);
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 20px;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, .48);
+    }
+
+    .lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.08);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 36px 20px;
+      text-align: center;
+      color: rgba(255, 255, 255, .45);
+      background: #05050f;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @keyframes orbFloat {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(28px, -30px, 0) scale(1.12); }
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0) rotate(0); }
+      to { transform: translateY(-110vh) rotate(360deg); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes titleIn {
+      0% { opacity: 0; transform: scale(.72) translateY(32px); filter: blur(10px); }
+      60% { filter: blur(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    @keyframes lineExpand {
+      from { width: 0; opacity: 0; }
+      to { width: 72px; opacity: 1; }
+    }
+
+    @keyframes wheel {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, 12px); }
+    }
+
+    @keyframes tagMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @media (max-width: 980px) {
+      .about-grid,
+      .project-grid,
+      .register-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .venues,
+      .benefits {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline::before,
+      .timeline-dot {
+        left: 10px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-left: 38px;
+      }
+
+      .timeline-item:nth-child(even) .timeline-card,
+      .timeline-item:nth-child(even) .timeline-media {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .floating-contact {
+        right: 12px;
+        top: 12px;
+        font-size: 12px;
+      }
+
+      .section {
+        padding: 66px 0;
+      }
+
+      .hero-subtitle {
+        letter-spacing: 5px;
+      }
+
+      .photo-mosaic,
+      .venues,
+      .benefits,
+      .gallery-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .mosaic-item {
+        transform: none;
+      }
+
+      .venue-card {
+        min-height: 360px;
+      }
+
+      .register-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+  <a class="floating-contact" href="#register">咨询报名</a>
+
+  <header class="hero">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-inner">
+      <span class="badge">2026 · 暑期 · 北京</span>
+      <h1>走进<span class="gold-text">未来实验室</span></h1>
+      <div class="hero-subtitle"><span id="typewriter"></span><span class="cursor"></span></div>
+      <div class="hero-line"></div>
+      <p class="hero-desc">不是普通参观，而是一次进入真实科研现场的沉浸式科学探索。</p>
+    </div>
+    <div class="scroll-tip">
+      向下探索
+      <div class="mouse"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section light" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="lead-card reveal">
+            <span class="tag">ABOUT</span>
+            <h2 class="section-title">这不是一次普通的旅行</h2>
+            <p>孩子们将走进国家级科研空间，在一线科研人员与工程师的带领下，近距离理解大国重器、人工智能、航天工程与未来制造。</p>
+            <ul class="feature-list">
+              <li>深入科研院所，体验真实实验室和科学设备。</li>
+              <li>走进火箭与智能制造场景，理解工程背后的严谨逻辑。</li>
+              <li>结合动手实践、成果展示与证书认证，形成完整成长记录。</li>
+              <li>适合希望拓展科学视野、提升科创兴趣的 9-16 岁青少年。</li>
+            </ul>
+          </div>
+          <div class="photo-mosaic reveal">
+            <div class="mosaic-item" style="--shift: 18px"><img src="https://yx.yaie.top/103.jpg" alt="科研院所"><span>国家级科研院所</span></div>
+            <div class="mosaic-item" style="--shift: -18px"><img src="https://yx.yaie.top/20260603114639_8488_368.jpg" alt="火箭工厂"><span>火箭总装现场</span></div>
+            <div class="mosaic-item" style="--shift: 26px"><img src="https://yx.yaie.top/102.jpg" alt="机器人大世界"><span>机器人互动体验</span></div>
+            <div class="mosaic-item" style="--shift: 0"><img src="https://yx.yaie.top/101.jpg" alt="科学中心"><span>大国重器探索</span></div>
+            <div class="mosaic-item" style="--shift: -10px"><img src="https://yx.yaie.top/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20260603114607_8446_368.jpg" alt="空天信息"><span>卫星与空天科技</span></div>
+            <div class="mosaic-item" style="--shift: 20px"><img src="https://yx.yaie.top/0260603115302_8528_368.jpg" alt="物理研究"><span>前沿物理课堂</span></div>
+          </div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><strong data-count="4">0</strong><span>天深度研学</span></div>
+          <div class="stat"><strong data-count="6">0</strong><span>核心科技场景</span></div>
+          <div class="stat"><strong data-count="12">0</strong><span>科学课题</span></div>
+          <div class="stat"><strong data-count="100">0</strong><span>沉浸体验</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper" id="venues">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">CORE VENUES</span>
+          <h2 class="section-title">四大核心场馆</h2>
+          <p class="section-desc">以科研院所、航天工厂、机器人世界和空天信息为主线，搭建一条从基础科学到未来工程的探索路径。</p>
+        </div>
+        <div class="venues">
+          <article class="venue-card reveal">
+            <img src="https://yx.yaie.top/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20260603114607_8446_368.jpg" alt="大气物理研究所">
+            <div class="venue-content"><span class="day">DAY 01</span><h3>大气物理研究所</h3><p>气象科学 · 实验设备 · 科研体验</p></div>
+          </article>
+          <article class="venue-card reveal">
+            <img src="https://yx.yaie.top/ScreenShot_2026-06-05_100834_200.png" alt="火箭工厂">
+            <div class="venue-content"><span class="day">DAY 02</span><h3>商业火箭工厂</h3><p>总装车间 · 发动机测试 · 火箭发射</p></div>
+          </article>
+          <article class="venue-card reveal">
+            <img src="https://yx.yaie.top/20260603114639_8487_368.jpg" alt="机器人大世界">
+            <div class="venue-content"><span class="day">DAY 03</span><h3>机器人大世界</h3><p>AI 对话 · 机器人互动 · 智能制造</p></div>
+          </article>
+          <article class="venue-card reveal">
+            <img src="https://yx.yaie.top/ScreenShot_2026-06-05_101821_260.png" alt="空天信息研究院">
+            <div class="venue-content"><span class="day">DAY 04</span><h3>空天信息研究院</h3><p>卫星遥感 · 星地协同 · 天眼看地球</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">SPECIAL PROJECT</span>
+          <h2 class="section-title">大国重器 · 未来工程师计划</h2>
+          <p class="section-desc">通过任务式学习，把抽象的科技概念转化为可观察、可讨论、可动手完成的工程挑战。</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal"><div class="icon">01</div><h3>探空火箭设计</h3><p>从总体设计、结构组装到户外调试发射，理解推力、稳定、载荷和安全边界。</p></article>
+          <article class="project-card reveal"><div class="icon">02</div><h3>顶尖资源体验</h3><p>进入航天、风洞、机器人和高端制造场景，直观感受前沿科技如何服务国家工程。</p></article>
+          <article class="project-card reveal"><div class="icon">03</div><h3>成果展示认证</h3><p>通过结营展示、研学证书和项目记录，沉淀一份可展示的科学探索成果。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper" id="itinerary">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">ITINERARY</span>
+          <h2 class="section-title">四天三夜 · 行程总览</h2>
+          <p class="section-desc">开营破冰 → 科研院所 → 火箭工厂 → 机器人与高铁智造 → 空天信息研究院，每一天都有清晰主题。</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-card"><b>D1</b><h3>开营破冰 · 科研初见</h3><p>建立团队任务，了解科学研学目标，走进科研院所，完成第一堂沉浸式科学观察课。</p></div>
+            <div class="timeline-media"><img src="https://yx.yaie.top/103.jpg" alt="D1 科研院所"></div>
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-card"><b>D2</b><h3>火箭工厂 · 工程实践</h3><p>参观火箭总装和测试流程，完成模型设计、组装、调试与发射挑战。</p></div>
+            <div class="timeline-media"><img src="https://yx.yaie.top/20260603114639_8488_368.jpg" alt="D2 火箭工厂"></div>
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-card"><b>D3</b><h3>机器人 · 高铁智造</h3><p>体验 AI 互动、机器人应用和高铁模拟驾驶，理解智能制造与交通强国的技术基础。</p></div>
+            <div class="timeline-media"><img src="https://aka.doubaocdn.com/s/aJy61wbpB8" alt="D3 机器人"></div>
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-card"><b>D4</b><h3>空天信息 · 结营展示</h3><p>探访遥感卫星接收与数据应用场景，完成项目复盘、成果展示和结营证书颁发。</p></div>
+            <div class="timeline-media"><img src="https://aka.doubaocdn.com/s/YrOZ1wbpB8" alt="D4 空天信息"></div>
+            <span class="timeline-dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="container reveal">
+        <h2>不是所有研学<br>都叫“走进科学现场”</h2>
+        <p>因为稀缺，所以珍贵 · 因为专业，所以可信</p>
+      </div>
+    </section>
+
+    <section class="section dark" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">WHY US</span>
+          <h2 class="section-title">独一无二的研学保障</h2>
+          <p class="section-desc">高端研学的关键不只是去哪儿，而是谁来讲、怎么学、如何把体验转化为真正的理解。</p>
+        </div>
+        <div class="benefits">
+          <article class="benefit reveal"><div class="benefit-img"><img src="https://yx.yaie.top/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_2026-06-03_152250_665.jpg" alt="重点实验室"></div><div class="benefit-body"><small>独家资源</small><h3>进入科研重地</h3><p>从普通参观升级为真实科研环境里的沉浸观察。</p></div></article>
+          <article class="benefit reveal"><div class="benefit-img"><img src="https://yx.yaie.top/108.jpg" alt="科学家指导"></div><div class="benefit-body"><small>师资力量</small><h3>一线专家指导</h3><p>由科研人员、工程师或专业导师进行任务引导。</p></div></article>
+          <article class="benefit reveal"><div class="benefit-img"><img src="https://yx.yaie.top/20260603115259_8524_368.jpg" alt="动手实践"></div><div class="benefit-body"><small>实践课程</small><h3>每站都有实操</h3><p>通过设计、组装、记录和复盘，把科学变得可触摸。</p></div></article>
+          <article class="benefit reveal"><div class="benefit-img"><img src="https://yx.yaie.top/105.jpg" alt="证书认证"></div><div class="benefit-body"><small>成果认证</small><h3>证书助力成长</h3><p>用作品、证书和成长记录沉淀完整研学成果。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">GALLERY</span>
+          <h2 class="section-title">影像记忆</h2>
+          <p class="section-desc">点击图片查看大图。这里保留了目标页面的瀑布式画廊氛围，并加入轻量交互效果。</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/liZJ1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/aJy61wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/vx9j1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/t78N1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/o37W1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/PpWy1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/Upyz1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/sJPz1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/IsTw1wbpB8" alt="研学影像"></div>
+          <div class="memory reveal"><img src="https://aka.doubaocdn.com/s/EL8M1wbpB8" alt="研学影像"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="register">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">REGISTER</span>
+          <h2 class="section-title">报名须知</h2>
+          <p class="section-desc">以下内容为页面演示文案，你可以把时间、价格、二维码和联系方式替换为自己的真实信息。</p>
+        </div>
+        <div class="register-card reveal">
+          <div class="register-grid">
+            <div class="notice"><h3>活动开展时间</h3><p>暑期四天三夜，建议提前完成报名与出行信息确认。</p></div>
+            <div class="notice"><h3>费用包含明细</h3><p>交通、住宿、餐饮、当地接驳、研学物料、导师课程与实践活动。</p></div>
+            <div class="notice"><h3>出行须知</h3><ul><li>请提前告知孩子身体状况、饮食禁忌和过敏史。</li><li>建议轻装出行，携带换洗衣物和一次性雨衣。</li></ul></div>
+            <div class="notice"><h3>退改说明</h3><p>可根据实际高铁、住宿和课程预订规则设置分阶段退费政策。</p></div>
+          </div>
+          <div class="cta"><strong>走出课本，走进科学现场</strong><span>名额有限，适合热爱科学、航天、机器人与未来工程的青少年。</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" aria-label="关闭">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="图片预览">
+  </div>
+
+  <footer>
+    本页面为“高端科学研学落地页”类似效果演示，可替换为你的品牌、课程、图片与报名信息。<br>
+    视觉关键词：深色科技感、金色高级感、沉浸式首屏、滚动动效、卡片化内容。
+  </footer>
+
+  <script>
+    const particles = document.querySelector("#particles");
+    for (let i = 0; i < 38; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      p.style.setProperty("--x", Math.random() * 100 + "%");
+      p.style.setProperty("--d", 16 + Math.random() * 24 + "s");
+      p.style.setProperty("--delay", -Math.random() * 30 + "s");
+      p.style.setProperty("--o", .24 + Math.random() * .66);
+      if (i % 7 === 0) {
+        p.style.width = "5px";
+        p.style.height = "5px";
+      }
+      particles.appendChild(p);
+    }
+
+    const words = "真正的科学家带你探索科学";
+    const target = document.querySelector("#typewriter");
+    let index = 0;
+    function type() {
+      target.textContent = words.slice(0, index++);
+      if (index <= words.length) {
+        setTimeout(type, 130);
+      }
+    }
+    setTimeout(type, 650);
+
+    const progress = document.querySelector("#progress");
+    function setProgress() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = Math.max(0, scrollY / max * 100) + "%";
+    }
+    addEventListener("scroll", setProgress, { passive: true });
+    setProgress();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          if (entry.target.classList.contains("stats")) animateStats();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .16 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    let statsDone = false;
+    function animateStats() {
+      if (statsDone) return;
+      statsDone = true;
+      document.querySelectorAll("[data-count]").forEach((el) => {
+        const end = Number(el.dataset.count);
+        const suffix = end === 100 ? "%" : "+";
+        const start = performance.now();
+        const duration = 1200;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(end * eased) + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+    document.querySelectorAll(".memory img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target.tagName === "BUTTON") {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
+    });
+    addEventListener("keydown", (event) => {
+      if (event.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
